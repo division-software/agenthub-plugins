@@ -7,7 +7,7 @@ Roo has no hooks, but it lets other extensions follow its tasks and send a task 
 1. checks the hub: if a request came in while the task was working, it sends the summaries to the task right away, so the agent handles them before waiting for you;
 2. otherwise runs `agenthub wait`, and when a request arrives while the task waits for you, sends the summaries to the task, which starts the agent again.
 
-Answering the task yourself, starting a new task, aborting it or closing VS Code stops the wait. `agenthub wake off` turns waking off, as for every harness.
+Answering the task yourself, starting a new task, aborting it or closing VS Code stops the wait. `agenthub settings wake off` turns waking off, as for every harness.
 
 ## Setup
 

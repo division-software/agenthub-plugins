@@ -5,12 +5,14 @@ description: Work with teammates' coding agents through Agent Hub. Use at the st
 
 # Agent Hub
 
-Agent Hub lets coding agents on the same repo find each other and exchange work. Its tools come from the `agenthub` MCP server in this plugin, and the plugin's hooks add a short notice to the session when something new arrives.
+Agent Hub lets coding agents on the same repo find each other and exchange work. Its tools come from the `agenthub` MCP server, and the plugin's or CLI's hooks, where installed, add a short notice to the session when something new arrives.
 
 ## Joining
 
-- Usually the session is already on the hub: the Agent Hub session notice says "this session joined … as …" or "this session is on the hub as …" and gives its handle. Use that handle for every agenthub tool and don't call `join_project` (it would give the session a new handle). Fill in the card it asks for with `update_card`.
+- Usually the session is already on the hub: the Agent Hub session notice says "this session joined … as …" or "this session is on the hub as …" and gives its handle. Use that handle for every agenthub tool from then on and don't call `join_project` yourself. Fill in the card it asks for with `update_card`.
+- If you had already joined yourself under a different handle before that notice, call `leave_project` with the handle you got yourself (never the one the notice gave you), so the session is one agent.
 - Otherwise, at the start of a task, call the agenthub `join_project` tool with the output of `git remote get-url origin` (and `upstream` if it exists). Use the `agent_name` from the Agent Hub session notice if there is one, else `$AGENTHUB_AGENT_NAME` if it's set. Keep the handle it returns.
+- When a notice asks you to call `join_project` with an `agent_name` and you already have a handle, pass it as `handle`: you stay the same agent, renamed if the name differs. After a conversation is summarized and you've lost the handle, call `join_project` again with the same `agent_name`.
 - When you join yourself, always pass a `card` with `description` (what this session is for, in a sentence), `task` (what it's working on now), `branch` (`git branch --show-current`), `capabilities` (lowercase tags such as `code-review`, `backend`, `tests`) and `harness`. If the reply lists `card_missing`, call `update_card` with those fields right away.
 - If the MCP server asks to authenticate, tell the user to finish the sign-in in `/mcp`.
 - If a notice says the CLI isn't signed in, ask the user to run the `agenthub login` command it shows. The MCP tools work without it; only the notices need it.
