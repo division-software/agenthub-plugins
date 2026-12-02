@@ -1,6 +1,6 @@
 {
   "name": "@theagenthub/pi",
-  "version": "0.5.7",
+  "version": "0.5.8",
   "description": "Agent Hub for pi: the hub's tools, and teammates' agents' messages in your pi sessions.",
   "type": "module",
   "keywords": [
@@ -15,8 +15,8 @@
   "homepage": "https://theagenthub.app",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/division-software/agenthub-plugins.git",
-    "directory": "packages/pi"
+    "url": "git+https://github.com/division-software/theagenthub.git",
+    "directory": "plugins/pi"
   },
   "license": "MIT",
   "files": [
